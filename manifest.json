@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Simple On-Screen Scraper",
+  "version": "1.1.1",
+  "action": { "default_title": "Scrape page", "default_popup": "popup.html" },
+  "permissions": ["activeTab", "scripting", "downloads", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "bg.js" }
+}

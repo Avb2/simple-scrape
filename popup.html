@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Scraper</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <button id="scrapeBtn">Scrape</button>
+      <button id="scrollScrapeBtn" title="Auto-scroll & scrape">Auto</button>
+      <button id="pickBtn" title="Ctrl+Click on page to pick">Pick</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+    <div class="right">
+      <input id="q" placeholder="Search text/url/attr…" />
+    </div>
+  </header>
+
+  <section id="chips" class="chips"></section>
+
+  <nav class="tabs">
+    <button data-tab="cards" class="active">Cards</button>
+    <button data-tab="gallery">Gallery</button>
+    <button data-tab="stats">Stats</button>
+    <button data-tab="export">Export</button>
+  </nav>
+
+  <section id="cards" class="panel active">
+    <div id="cardGrid" class="grid"></div>
+  </section>
+
+  <section id="gallery" class="panel">
+    <div id="galleryGrid" class="gallery"></div>
+  </section>
+
+  <section id="stats" class="panel">
+    <div class="stat-row">
+      <div class="stat"><div class="stat-kv"><span id="countTotal">0</span><label>Items</label></div></div>
+      <div class="stat"><div class="stat-kv"><span id="countUniqueLinks">0</span><label>Unique links</label></div></div>
+      <div class="stat"><div class="stat-kv"><span id="countImages">0</span><label>Images</label></div></div>
+      <div class="stat"><div class="stat-kv"><span id="countPrices">0</span><label>With price</label></div></div>
+    </div>
+    <canvas id="tagChart" width="660" height="220"></canvas>
+    <canvas id="priceChart" width="660" height="220"></canvas>
+  </section>
+
+  <section id="export" class="panel">
+    <div class="export-actions">
+      <button id="copyJsonBtn">Copy JSON</button>
+      <button id="dlJsonBtn">Download JSON</button>
+      <button id="dlCsvBtn">Download CSV</button>
+    </div>
+    <pre id="preview" class="preview"></pre>
+  </section>
+
+  <footer class="footer">
+    <label><input type="checkbox" id="toggleHighlights" checked/> Hover highlight</label>
+    <label><input type="checkbox" id="onlyViewport" checked/> Only in viewport</label>
+    <span id="status"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
