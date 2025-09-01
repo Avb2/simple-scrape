@@ -2,6 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8" />
+  <meta name="color-scheme" content="dark light" />
   <title>Scraper</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
@@ -61,6 +62,16 @@
     <span id="status"></span>
   </footer>
 
-  <script src="popup.js"></script>
+<!-- vendor first -->
+<script src="chart.umd.js" defer></script>
+
+  <!-- Split popup scripts (order matters) -->
+  <script src="./popup/state.js"></script>
+  <script src="./popup/api.js"></script>
+  <script src="./popup/utils.js"></script>
+  <script src="./popup/charts.js"></script>
+  <script src="./popup/render.js"></script>
+  <script src="./popup/events.js"></script>
+  <script src="./popup/main.js"></script>
 </body>
 </html>
